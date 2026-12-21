@@ -132,6 +132,7 @@ interface AuroraStore {
   focusMenu: () => void
   focusContent: () => void
   moveMenu: (dx: number) => void
+  hoverMenu: (i: number) => void
   activateMenu: () => void
   openDetails: (item: MediaItem) => void
   openSearch: () => void
@@ -282,7 +283,9 @@ export const useAurora = create<AuroraStore>((set, get) => ({
     const clamped = Math.max(0, Math.min(idx, len - 1))
     const next = [...selectedByRow]
     next[row] = clamped
-    set({ activeRow: row, selectedByRow: next })
+    // mouse/foco/clique num card SEMPRE devolve o controle ao conteúdo —
+    // garante um único item selecionado (o cursor manda, não a zona antiga)
+    set({ activeRow: row, selectedByRow: next, focusZone: 'content' })
   },
 
   moveSelection: (dx) => {
@@ -314,6 +317,12 @@ export const useAurora = create<AuroraStore>((set, get) => ({
     if (idx < 0 || idx >= SCREEN_ORDER.length) return
     set({ menuIdx: idx })
   },
+  // hover do mouse no menu: índice ABSOLUTO + foco vai para o menu.
+  // (moveMenu é relativo — usá-lo no hover fazia o cursor "pular" p/ lugare errado)
+  hoverMenu: (i) => {
+    if (i < 0 || i >= SCREEN_ORDER.length) return
+    set({ menuIdx: i, focusZone: 'menu' })
+  },
   activateMenu: () => {
     const { menuIdx } = get()
     const s = SCREEN_ORDER[menuIdx]
@@ -331,7 +340,7 @@ export const useAurora = create<AuroraStore>((set, get) => ({
     }),
   openSearch: () => set({ overlay: { kind: 'search' } }),
   openSettings: () => set({ overlay: { kind: 'settings' } }),
-  closeOverlay: () => set({ overlay: null }),
+  closeOverlay: () => set({ overlay: null, focusZone: 'content' }),
 
   openGrid: (row) =>
     set({
@@ -341,10 +350,10 @@ export const useAurora = create<AuroraStore>((set, get) => ({
         wide: row.wide === true,
       },
     }),
-  closeGrid: () => set({ grid: null }),
+  closeGrid: () => set({ grid: null, focusZone: 'content' }),
 
   openEpg: (channelId) => set({ epg: { focusChannelId: channelId } }),
-  closeEpg: () => set({ epg: null }),
+  closeEpg: () => set({ epg: null, focusZone: 'content' }),
 
   play: (item, episode = null, startAt = 0) => {
     // Séries não têm streamUrl própria: sem episódio, a URL montada apontaria
@@ -411,10 +420,10 @@ export const useAurora = create<AuroraStore>((set, get) => ({
     }
   },
 
-  closePlayer: () => set({ player: null }),
+  closePlayer: () => set({ player: null, focusZone: 'content' }),
 
   requestPin: (req) => set({ pinRequest: req }),
-  closePinRequest: () => set({ pinRequest: null }),
+  closePinRequest: () => set({ pinRequest: null, focusZone: 'content' }),
 
   refreshUserData: async () => {
     const [favorites, progress] = await Promise.all([

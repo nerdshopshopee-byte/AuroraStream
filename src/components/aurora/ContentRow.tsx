@@ -14,6 +14,9 @@ import { cn } from '@/lib/utils'
  * - botão "Ver tudo" abre a página em grade com o acervo completo;
  * - o card sob o cursor/navegação ressalta, avança para frente e as
  *   informações são projetadas ao fundo da tela (via HeroPanel);
+ * - SELEÇÃO ÚNICA: apenas o card globalmente selecionado (linha ativa +
+ *   índice + foco no conteúdo) recebe destaque — mouse e teclado movem
+ *   a MESMA seleção, nunca dois itens acesos ao mesmo tempo;
  * - navegável por teclado (D-pad), toque, mouse e roda.
  */
 export function ContentRow({
@@ -21,6 +24,7 @@ export function ContentRow({
   rowIndex,
   selectedIdx,
   active,
+  showSel,
   onSelect,
   onPlay,
   onOpenGrid,
@@ -29,6 +33,8 @@ export function ContentRow({
   rowIndex: number
   selectedIdx: number
   active: boolean
+  /** seleção visível (foco na zona de conteúdo, não no menu) */
+  showSel: boolean
   onSelect: (row: number, idx: number) => void
   onPlay: (item: MediaItem) => void
   onOpenGrid: (row: ContentRowData) => void
@@ -231,7 +237,9 @@ export function ContentRow({
           )}
         >
           {items.map((item, idx) => {
-            const selected = idx === selectedIdx
+            // SELEÇÃO ÚNICA: só o card da linha ativa, com foco no conteúdo,
+            // recebe o destaque — linhas inativas ficam sem card aceso
+            const selected = active && showSel && idx === selectedIdx
             const resumePct =
               item.resumeAt && item.durationSec && item.durationSec > 0
                 ? Math.min(100, (item.resumeAt / item.durationSec) * 100)
@@ -255,7 +263,7 @@ export function ContentRow({
                   hero && 'h-[22vh] max-h-64 md:h-[27vh]',
                   selected
                     ? 'z-20 -translate-y-2 scale-[1.16] opacity-100 md:-translate-y-2.5 md:scale-[1.2]'
-                    : 'z-0 scale-100 translate-y-0 opacity-60 hover:opacity-90',
+                    : 'z-0 scale-100 translate-y-0 opacity-60',
                 )}
                 style={{ aspectRatio: wide ? '16 / 9' : '2 / 3' }}
               >
@@ -268,7 +276,7 @@ export function ContentRow({
                     'block h-full w-full overflow-hidden rounded-xl transition-shadow duration-300',
                     selected
                       ? 'shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] ring-2 ring-emerald-400'
-                      : 'ring-1 ring-white/10 group-hover/card:ring-white/25',
+                      : 'ring-1 ring-white/10',
                   )}
                 >
                   <Poster item={item} className="h-full w-full rounded-xl" iconSize={24} />

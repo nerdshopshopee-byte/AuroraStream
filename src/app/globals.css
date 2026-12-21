@@ -133,6 +133,8 @@ html,
 body {
   background: #05070b;
   overscroll-behavior: none;
+  /* app 100% viewport: nunca deixa escapar barra de rolagem horizontal */
+  overflow-x: hidden;
 }
 
 /* ---- superfícies de vidro ---- */

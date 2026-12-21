@@ -193,7 +193,7 @@ export function Dashboard() {
 
       {/* ------- MENU SUPERIOR (blades estilo Aurora) ------- */}
       <nav
-        className="relative z-20 flex items-center gap-1.5 overflow-x-auto px-4 py-2.5 md:gap-2 md:px-10"
+        className="scroll-invis relative z-20 flex items-center gap-1.5 overflow-x-auto px-4 py-2.5 md:gap-2 md:px-10"
         aria-label="Categorias"
       >
         {SCREEN_ORDER.map((s, i) => {
@@ -208,8 +208,10 @@ export function Dashboard() {
                 useAurora.getState().setScreen(s)
               }}
               onMouseEnter={() => {
-                const st = useAurora.getState()
-                if (st.focusZone === 'menu') st.moveMenu(SCREEN_ORDER.indexOf(s))
+                // hover manda na seleção: índice ABSOLUTO + foco no menu.
+                // (antes usava moveMenu que soma delta — o cursor "pulava"
+                //  para o botão errado e ficava perdido em relação ao mouse)
+                useAurora.getState().hoverMenu(SCREEN_ORDER.indexOf(s))
               }}
               className={cn(
                 'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 md:px-4 md:text-[13px]',
@@ -235,7 +237,7 @@ export function Dashboard() {
       </nav>
 
       {/* ------- TELA ATUAL ------- */}
-      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto aurora-scroll pb-1">
+      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden aurora-scroll pb-1">
         {screen === 'home' && <HomeScreen />}
         {screen === 'movies' && <MoviesScreen />}
         {screen === 'series' && <SeriesScreen />}
@@ -256,7 +258,7 @@ export function Dashboard() {
         <Hint keyName="G" label="Grade" />
         <Hint keyName="E" label="Guia" />
         <span className="ml-auto hidden font-semibold tracking-wide text-white/25 md:block">
-          AURORASTREAM · v1.4
+          AURORASTREAM · v1.8.1
         </span>
       </footer>
 

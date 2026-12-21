@@ -19,6 +19,7 @@ export function RowsArea({ emptyMessage }: { emptyMessage: string }) {
   const rows = useAurora((s) => s.rows)
   const activeRow = useAurora((s) => s.activeRow)
   const selectedByRow = useAurora((s) => s.selectedByRow)
+  const focusZone = useAurora((s) => s.focusZone)
   const select = useAurora((s) => s.select)
   const play = useAurora((s) => s.play)
   const openGrid = useAurora((s) => s.openGrid)
@@ -56,6 +57,7 @@ export function RowsArea({ emptyMessage }: { emptyMessage: string }) {
           rowIndex={i}
           selectedIdx={selectedByRow[i] ?? 0}
           active={i === activeRow}
+          showSel={focusZone === 'content'}
           onSelect={select}
           onPlay={onPlay}
           onOpenGrid={openGrid}

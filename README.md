@@ -30,9 +30,9 @@
 
 | Plataforma | Arquivo | Tamanho |
 | --- | --- | --- |
-| Windows x64 | `AuroraStream-Setup-1.8.0.exe` (NSIS one-click) | ~116 MB |
-| Linux x86_64 | `AuroraStream-1.8.0-linux-x86_64.AppImage` | ~144 MB |
-| Android | `AuroraStream-1.8.0-android.apk` (nativo, autônomo) | ~4,2 MB |
+| Windows x64 | `AuroraStream-Setup-1.8.1.exe` (NSIS one-click) | ~116 MB |
+| Linux x86_64 | `AuroraStream-1.8.1-linux-x86_64.AppImage` | ~144 MB |
+| Android | `AuroraStream-1.8.1-android.apk` (nativo, autônomo) | ~4,2 MB |
 
 
 > Os instaladores de desktop incluem o **ffmpeg embutido** — não é necessário instalar nada no sistema.
